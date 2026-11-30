@@ -76,7 +76,7 @@ public class VehiculoDAO {
 
                 Vehiculo vehiculo = new Vehiculo();
 
-                vehiculo.setIdVehiculo(rs.getInt("id_vehiculo"));
+                vehiculo.setIdVehiculo(rs.getInt("id"));
                 vehiculo.setPlaca(rs.getString("placa"));
                 vehiculo.setMarca(rs.getString("marca"));
                 vehiculo.setModelo(rs.getString("modelo"));
@@ -105,7 +105,7 @@ public class VehiculoDAO {
      */
     public Vehiculo buscarVehiculoPorId(int idVehiculo) {
 
-        String sql = "SELECT * FROM vehiculos WHERE id_vehiculo = ?";
+        String sql = "SELECT * FROM vehiculos WHERE id = ?";
 
         try (
                 Connection conexion = ConexionBD.obtenerConexion();
@@ -120,7 +120,7 @@ public class VehiculoDAO {
 
                     Vehiculo vehiculo = new Vehiculo();
 
-                    vehiculo.setIdVehiculo(rs.getInt("id_vehiculo"));
+                    vehiculo.setIdVehiculo(rs.getInt("id"));
                     vehiculo.setPlaca(rs.getString("placa"));
                     vehiculo.setMarca(rs.getString("marca"));
                     vehiculo.setModelo(rs.getString("modelo"));
@@ -159,7 +159,7 @@ public class VehiculoDAO {
                     tipo_vehiculo = ?,
                     id_cliente = ?,
                     estado = ?
-                WHERE id_vehiculo = ?
+                WHERE id = ?
                 """;
 
         try (
@@ -194,7 +194,7 @@ public class VehiculoDAO {
  */
 public boolean eliminarVehiculo(int idVehiculo) {
 
-    String sql = "DELETE FROM vehiculos WHERE id_vehiculo = ?";
+    String sql = "DELETE FROM vehiculos WHERE id= ?";
 
     try (
             Connection conexion = ConexionBD.obtenerConexion();
